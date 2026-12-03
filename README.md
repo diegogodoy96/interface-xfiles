@@ -55,5 +55,5 @@ Este proyecto se encuentra actualmente en desarrollo activo (Work in Progress).
 
 <p align="center">
   <img src="referencia/refe-xfiles-a.png" alt="Referencia Original" width="45%">
-  <img src="avances/12-dic/03-12-26_A.jpg" alt="Avance Proyecto" width="45%">
+  <img src="avances/12-dic/03-12-26_A.JPG" alt="Avance Proyecto" width="45%">
 </p>
