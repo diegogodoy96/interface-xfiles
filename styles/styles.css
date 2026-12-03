@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
 * {
     box-sizing: border-box;
 }
@@ -6,12 +9,12 @@ body {
     margin: 0;
     min-height: 100vh;
     background-color: #020504;
-    color: #7ca8a0;
     font-family: "Share Tech Mono", monospace;
 }
-/*-------------*/
 
 .screen {
+    position: relative;
+    overflow: hidden;
     width: 1200px;
     min-height: 800px;
     margin: 40px auto;
@@ -22,240 +25,6 @@ body {
     box-shadow:
         0 0 20px rgba(55, 120, 105, 0.08),
         inset 0 0 30px rgba(55, 120, 105, 0.04);
-}
-
-.header {
-    width: 100%;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    /*border-bottom: 1px solid #294943; lo comento para remover la linea inferior*/
-}
-
-.header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #7ca8a0;
-    font-size: 18px;
-}
-
-.header-title {
-    text-align: center;
-    margin-top: 12px;
-    color: #a3c9c0;
-    font-size: 20px;
-    letter-spacing: 1px;
-}
-/*-------------*/
-.main-content {
-    display: grid;
-    grid-template-columns: 150px 1fr 300px;
-    gap: 25px;
-    min-height: 450px;
-}
-/*-------------*/
-
-.menu { /*para sacarle el borde a los botones de menú*/
-    min-height: 450px;
-    background-color: rgba(5, 15, 13, 0.7);
-}
-
-.system-status,
-.visual {
-    min-height: 450px;
-    border: 1px solid #294943;
-    background-color: rgba(5, 15, 13, 0.7);
-}
-
-.menu {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 15px 10px;
-    color: #7ca8a0;
-    font-size: 15px;
-}
-
-.menu-section {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-/**/
-.menu-section span {
-    padding: 6px 4px;
-    border-left: 2px solid transparent;
-    /*prueba para agregar borde al boton 26/09*/
-    border: 1px solid #365c55;
-    /*prueba esquinas bordeadas*/
-    border-radius: 5px;
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        text-shadow 0.2s ease;
-    /*agregué para centrar texto*/
-    text-align: center;
-}
-
-.menu-section span:hover {
-    color: #dae8e5;
-    background-color: rgba(129, 206, 189, 0.06);
-    border-left-color: #dcebe9;
-    text-shadow: 0 0 6px rgba(219, 243, 239, 0.3);
-}
-
-
-/*-------------*/
-.system-status {
-    padding: 15px;
-    color: #7ca8a0;
-}
-
-.system-status h2 {
-    margin: 0 0 20px 0;
-    font-size: 18px;
-    font-weight: normal;
-    border-bottom: 1px solid #365c55;
-    padding-bottom: 10px;
-    text-align: center;
-}
-
-.status-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 5px;
-    border-bottom: 1px solid #1d3632;
-    transition: background-color 0.2s ease;
-
-}
-/*-------------*/
-.visual {
-    padding: 15px;
-    color: #7ca8a0;
-}
-
-
-.visual h2 {
-    margin: 0 0 20px 0;
-    font-size: 18px;
-    font-weight: normal;
-    border-bottom: 1px solid #365c55;
-    padding-bottom: 10px;
-    text-align: center;
-    text-shadow: 0 0 6px rgba(124, 168, 160, 0.25);
-
-    /* NUEVO: Permite posicionar las líneas laterales de forma absoluta respecto al título */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px; /* Espacio libre entre las líneas y la palabra VISUAL */
-}
-
-/* Configuración base para ambos bloques de líneas (Izquierda y Derecha) */
-.visual h2::before,
-.visual h2::after {
-    content: "";
-    width: 45px;
-    height: 5px; /* Reducimos el alto al tamaño justo */
-    
-    /* Dibujamos la línea superior e inferior con bordes reales */
-    border-top: 1px solid #7ca8a0;
-    border-bottom: 1px solid #7ca8a0;
-    
-    /* Dibujamos la línea del medio usando una sombra interna posicionada en el centro */
-    box-shadow: inset 0 2px 0 0 #7ca8a0;
-    
-    opacity: 0.8;
-}
-
-
-
-.visual-screen {
-    position: relative;
-    width: 100%;
-    height: 330px;
-    border: 1px solid #365c55;
-    background-color: #050c0b;
-    overflow: hidden;
-}
-
-.visual-screen::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to bottom, #18322e 1px, transparent 1px),
-        linear-gradient(to right, #18322e 1px, transparent 1px);
-    background-size: 50px 50px; /* Mantenemos tus 50px originales para no alterar el tamaño de la cuadrícula */
-    opacity: 0.7;
-}
-
-
-.target {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 12px;
-    height: 12px;
-    transform: translate(-50%, -50%);
-    border: 1px solid #7ca8a0;
-    border-radius: 50%;
-}
-
-/*---------------------------------*/
-
-.sensor-status {
-    margin-top: 25px;
-    padding: 15px;
-    border: 1px solid #365c55;
-    color: #7ca8a0;
-    box-shadow: inset 0 0 12px rgba(80, 150, 135, 0.035);
-}
-
-.sensor-status h2 {
-    margin: 0 0 20px 0;
-    font-size: 18px;
-    font-weight: normal;
-    border-bottom: 1px solid #365c55;
-    padding-bottom: 10px;
-    text-align: center;
-}
-
-.sensor-grid {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 25px 30px;
-}
-
-.sensor {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    border-left: 1px solid #365c55;
-}
-
-.sensor-name {
-    font-size: 12px;
-    padding-bottom: 8px;
-    /*margin-bottom: 8px;*/
-    color: #52756e;
-        /*border-bottom: 1px solid #1d3632;*/
-
-}
-
-.sensor-value {
-    font-size: 24px;
-    color: black;
-    text-shadow: 0 0 8px rgba(124, 168, 160, 0.3);
-    text-align: right;
-}
-
-/* efecto lineas opacas */
-
-.screen {
-    position: relative;
-    overflow: hidden;
 }
 
 .screen::after {
@@ -272,68 +41,148 @@ body {
     animation: scanlines 8s linear infinite;
 }
 
+/* ==========================================================================
+   2. HEADER
+   ========================================================================== */
+.header {
+    width: 100%;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+}
 
-.header-title,
-.system-status h2,
-.visual h2,
-.sensor-status h2 {
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #7ca8a0;
+    font-size: 18px;
+}
+
+.header-title {
+    text-align: center;
+    margin-top: 12px;
+    color: #a3c9c0;
+    font-size: 20px;
+    letter-spacing: 1px;
     text-shadow: 0 0 6px rgba(124, 168, 160, 0.25);
 }
 
-/* para animación en campo visual*/
-.target {
-    animation: target-blink 1.5s infinite;
-}
-@keyframes target-blink {
-    0% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.3;
-    }
-    100% {
-        opacity: 1;
-    }
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL Y MENÚ LATERAL
+   ========================================================================== */
+.main-content {
+    display: grid;
+    grid-template-columns: 150px 1fr 300px;
+    gap: 25px;
+    min-height: 450px;
 }
 
-/* esto es para la animación del screen::after*/
-@keyframes scanlines {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 0 40px;
-    }
+.menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 450px;
+    padding: 15px 10px;
+    background-color: rgba(5, 15, 13, 0.7);
+    color: #7ca8a0;
+    font-size: 15px;
 }
 
-/* esto es otra animación para el cuadro VISUAL */
-
-.visual-screen::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: rgba(124, 168, 160, 0.15);
-    animation: visual-scan 4s linear infinite;
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
 
-@keyframes visual-scan {
-    from {
-        top: 0;
-    }
-    to {
-        top: 100%;
-    }
+.menu-section span {
+    padding: 6px 4px;
+    border: 1px solid #365c55;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        text-shadow 0.2s ease;
 }
 
-/*para status row*/
+.menu-section span:hover {
+    color: #dae8e5;
+    background-color: rgba(129, 206, 189, 0.06);
+    border-left-color: #dcebe9;
+    text-shadow: 0 0 6px rgba(219, 243, 239, 0.3);
+}
+
+/* ==========================================================================
+   4. PANELES CENTRALES (ESTILOS COMPARTIDOS)
+   ========================================================================== */
+.system-status,
+.visual {
+    min-height: 450px;
+    padding: 15px;
+    border: 1px solid #294943;
+    background-color: rgba(5, 15, 13, 0.7);
+    color: #7ca8a0;
+}
+
+.system-status h2,
+.visual h2,
+.sensor-status h2 {
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #365c55;
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+    text-shadow: 0 0 6px rgba(124, 168, 160, 0.25);
+}
+
+/* ==========================================================================
+   5. PANEL SYSTEM STATUS Y CONTROLES
+   ========================================================================== */
+.status-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #294943;
+}
+
+.status-title h2 {
+    margin: 0;
+    border: none;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 22px;
+    margin-bottom: 8px;
+    border: 1px solid #365c55;
+    color: #7ca8a0;
+    font-size: 12px;
+}
+
+.status-indicator-svg {
+    width: 24px;
+    height: 24px;
+    color: #7ca8a0;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 5px;
+    border-bottom: 1px solid #1d3632;
+    transition: background-color 0.2s ease;
+}
 
 .status-row span:last-child {
     color: #a3c9c0;
 }
-
-/* Para system tools */
 
 .system-tools {
     display: flex;
@@ -345,18 +194,24 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 28px;
     height: 28px;
-
     border: 1px solid #365c55;
-
     color: #7ca8a0;
     font-size: 14px;
-
     transition:
         color 0.2s ease,
         background-color 0.2s ease;
+}
+
+.tool-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.tool-icon:hover {
+    color: #a3c9c0;
+    background-color: rgba(80, 150, 135, 0.06);
 }
 
 .system-controls {
@@ -365,38 +220,49 @@ body {
     gap: 20px;
 }
 
-.system-controls input[type="radio"] {
-    margin: 0;
-}
-
-/* ==========================================================================
-   PEGA EL NUEVO CÓDIGO JUSTO AQUÍ ABAJO (Al final de los estilos de system)
-   ========================================================================== */
-
-/* Estilos para adaptar los SVGs en el panel */
-.status-indicator-svg {
-    width: 24px;
-    height: 24px;
+.system-controls h3 {
+    margin: 0 0 10px 0;
+    padding: 2px 6px;
+    font-size: 14px;
+    font-weight: normal;
     color: #7ca8a0;
+    border: 1px solid #365c55;
 }
 
-.tool-icon svg {
-    width: 16px;
-    height: 16px;
+.acquisition-control {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.telemetry-slider-graphic {
-    margin-top: 5px;
-    width: 130px;
-    color: #7ca8a0;
+.analysis-control {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
-/* Ocultar el radio button nativo del navegador */
-.custom-radio input[type="radio"] {
-    display: none;
+.update-control {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-/* Crear la casilla cuadrada estilo terminal antigua */
+.interval-control {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Radio buttons personalizados */
+/*versión anterior
 .custom-radio {
     display: flex;
     align-items: center;
@@ -404,187 +270,235 @@ body {
     cursor: pointer;
     font-size: 13px;
     text-transform: uppercase;
+    color: #7ca8a0;
+}
+
+.custom-radio input[type="radio"] {
+    display: none;
 }
 
 .radio-box {
+    position: relative;
+    display: inline-block;
     width: 10px;
     height: 10px;
     border: 1px solid #365c55;
-    position: relative;
-    display: inline-block;
 }
 
-/* Cuando el input está seleccionado, rellenamos el cuadrado con verde */
 .custom-radio input[type="radio"]:checked + .radio-box::after {
     content: "";
     position: absolute;
     inset: 1px;
     background-color: #a3c9c0;
     box-shadow: 0 0 4px #7ca8a0;
-}
+}*/
 
-
-.system-controls h3 {
-    margin: 0 0 10px 0;
-    font-size: 14px;
-    font-weight: normal;
-    color: #7ca8a0;
-    border: 1px solid #365c55;
-}
-
-.acquisition-control,
-.analysis-control {
+/* Radio buttons personalizados (Estilo CRT apilado) */
+.radio-group {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    width: fit-content;
 }
 
-.system-controls input[type="radio"] {
-    accent-color: #7ca8a0;
-}
-
-.acquisition-control {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.analysis-control {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-.update-control {
-    grid-column: 2;
-    grid-row: 1;
-}
-
-.interval-control {
-    grid-column: 1;
-    grid-row: 3;
-}
-
-.update-control {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.update-value {
+.custom-radio {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-transform: lowercase;
+    color: #7ca8a0;
 }
 
-.update-value input[type="number"] {
-    width: 70px;
-    height: 24px;
-
-    padding: 2px 5px;
-
-    background-color: #07110f;
-    border: 1px solid #365c55;
-
-    color: #a3c9c0;
-    font-family: inherit;
-    font-size: 13px;
+.custom-radio input[type="radio"] {
+    display: none;
 }
 
-.update-value span {
-    font-size: 12px;
+.radio-box {
+    width: 22px;
+    height: 15px;
+    background-color: #050c0b;
+    border: 1px solid #7ca8a0;
+    display: inline-block;
 }
 
-.update-control input[type="range"] {
-    width: 130px;
-    accent-color: #7ca8a0;
+/* Evita que se duplique la línea del medio entre el cuadro de arriba y el de abajo */
+.custom-radio:last-child .radio-box {
+    border-top: none;
 }
 
-.range-labels {
-    display: flex;
-    justify-content: space-between;
-
-    width: 130px;
-
-    font-size: 11px;
-    color: #52756e;
+/* Efecto CRT encendido con líneas horizontales */
+.custom-radio input[type="radio"]:checked + .radio-box {
+    background: repeating-linear-gradient(
+        to bottom,
+        #7ca8a0 0px,
+        #7ca8a0 2px,
+        #294943 3px
+    );
+    box-shadow: inset 0 0 4px #a3c9c0;
 }
 
-.interval-control {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
+/* Inputs numéricos y sliders */
+.update-value,
 .interval-row {
     display: flex;
     align-items: center;
     gap: 8px;
 }
-
+/*
+.update-value input[type="number"],
 .interval-control input[type="number"] {
     width: 70px;
     height: 24px;
-
     padding: 2px 5px;
-
     background-color: #07110f;
     border: 1px solid #365c55;
-
     color: #a3c9c0;
     font-family: inherit;
     font-size: 13px;
 }
+*/
 
-.acquisition-control label,
-.analysis-control label {
+/* Contenedor principal del input numérico retro */
+.retro-number-input {
+    display: inline-flex;
+    align-items: stretch;
+    height: 24px;
+    border: 1px solid #7ca8a0;
+    background-color: #050c0b;
+}
+
+/* Columna izquierda con las dos flechitas */
+.spin-buttons {
     display: flex;
-    align-items: center;
-    gap: 5px;
-
-    font-size: 12px;
-    color: #7ca8a0;
+    flex-direction: column;
+    width: 16px;
+    border-right: 1px solid #7ca8a0;
 }
 
-.system-controls input[type="radio"] {
-    margin: 0;
-}
-
-.tool-icon:hover {
-    color: #a3c9c0;
-    background-color: rgba(80, 150, 135, 0.06);
-}
-
-.status-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    border-bottom: 1px solid #294943;
-
-    margin-bottom: 20px;
-}
-
-.status-title h2 {
-    margin: 0;
-    padding-bottom: 10px;
-
+.spin-buttons button {
+    flex: 1;
+    padding: 0;
     border: none;
+    background: transparent;
+    color: #7ca8a0;
+    font-size: 7px;
+    line-height: 1;
+    cursor: pointer;
 }
 
-.status-indicator {
+.spin-buttons button:first-child {
+    border-bottom: 1px solid #365c55;
+}
+
+.spin-buttons button:hover {
+    background-color: #365c55;
+    color: #dae8e5;
+}
+
+/* El campo de texto/número en sí */
+.retro-number-input input {
+    width: 65px;
+    padding: 0 6px;
+    border: none;
+    background: transparent;
+    color: #a3c9c0;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Ocultar flechas nativas del navegador por si acaso */
+.retro-number-input input::-webkit-inner-spin-button,
+.retro-number-input input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.update-value span {
+    font-size: 12px;
+}
+
+/*///////////*/
+/* Contenedor del slider con botones < y > */
+.retro-slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 170px;
+    margin-top: 6px;
+}
+
+.retro-slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.slider-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: 28px;
-    height: 22px;
-
-    margin-bottom: 8px;
-
-    border: 1px solid #365c55;
-
+    width: 16px;
+    height: 18px;
+    padding: 0;
+    background-color: #050c0b;
+    border: 1px solid #7ca8a0;
     color: #7ca8a0;
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
 }
+
+.slider-arrow:hover {
+    background-color: #365c55;
+    color: #dae8e5;
+}
+
+/* Barra del slider */
+input[type="range"].retro-range {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 8px;
+    background: #365c55;
+    border: 1px solid #7ca8a0;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Perilla vertical (Chrome, Edge, Safari) */
+input[type="range"].retro-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 22px;
+    background: linear-gradient(
+        to right,
+        #365c55 0%,
+        #365c55 42%,
+        #a3c9c0 50%,
+        #365c55 58%,
+        #365c55 100%
+    );
+    border: 1px solid #7ca8a0;
+    cursor: grab;
+}
+
+input[type="range"].retro-range::-webkit-slider-thumb:active {
+    cursor: grabbing;
+}
+
+/* Escala numérica debajo del slider */
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px; /* Alineado con el recorrido interno de la barra */
+    font-size: 11px;
+    color: #7ca8a0;
+}
+
 
 .interval-tools {
     display: flex;
@@ -595,16 +509,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 26px;
     height: 24px;
-
     border: 1px solid #365c55;
-
     color: #7ca8a0;
     font-size: 11px;
     background-color: rgba(80, 150, 135, 0.06);
-
     transition:
         color 0.2s ease,
         background-color 0.2s ease;
@@ -612,168 +522,260 @@ body {
 
 .interval-tool:hover {
     color: #a3c9c0;
-    background-color: rgba(80, 150, 135, 0.06);
-}
-
-.x-axis {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 24px;
-    height: 24px;
-
-    border: 1px solid #365c55;
-
-    color: #7ca8a0;
-    font-size: 13px;
-
-    z-index: 2;
-}
-
-.axis-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-
-    margin-top: 12px;
-}
-
-.axis-control {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    height: 70px;
-
-    border: 1px solid #365c55;
-}
-
-.axis-name {
-    position: absolute;
-    top: 6px;
-    left: 8px;
-
-    font-size: 13px;
-}
-
-.axis-arrow {
-    font-size: 30px;
-    line-height: 1;
-}
-
-.axis-value {
-    margin-top: 5px;
-
-    font-size: 16px;
-    color: #a3c9c0;
-    text-shadow: 0 0 6px rgba(124, 168, 160, 0.2);
-
-}
-
-/* sensor array status */
-
-.sensor-main {
-    display: flex;
-    flex-direction: column;
-
-    padding: 10px;
-
-    /*border-left: 1px solid #365c55;*/
-    background-color: rgba(5, 15, 13, 0.5);
-
-    min-height: 102px;
-}
-
-.sensor-main .sensor-value {
-    /*border: 1px solid #365c55;*/
-
-    width: 90px;
-    text-align: center;
-}
-
-.sensor-main .sensor-name {
-    padding-bottom: 8px;
-    /*border-bottom: 1px solid #1d3632;*/
-}
-
-.sensor-group {
-    position: relative;
-    padding: 10px;
-    /*border-left: 1px solid #365c55;*/
-}
-
-.sensor-unit {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-
-    font-size: 11px;
-    color: #52756e;
-}
-
-.sensor-values {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.sensor {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-
-    padding: 10px;
-
-    border: 1px solid #365c55;
-    background-color: #365c55;
-
-    min-height: 65px;
-}
-
-.sensor-label {
-    font-size: 30px;
-    color: black;
-}
-
-.sensor-group .sensor-name {
-    display: block;
-    padding-bottom: 8px;
-    /*border-bottom: 1px solid #1d3632;*/
-}
-
-.sensor-values .sensor-value {
-    font-size: 40px;
-}
-
-.sensor-values .sensor {
-    padding: 8px;
-    border: 1px solid #365c55;
 }
 
 /* ==========================================================================
-   ESTILOS AISLADOS PARA EL RADAR VECTORIAL (SECCIÓN VISUAL)
+   6. PANEL VISUAL Y RADAR
    ========================================================================== */
+.visual h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.visual h2::before,
+.visual h2::after {
+    content: "";
+    width: 45px;
+    height: 5px;
+    border-top: 1px solid #7ca8a0;
+    border-bottom: 1px solid #7ca8a0;
+    box-shadow: inset 0 2px 0 0 #7ca8a0;
+    opacity: 0.8;
+}
+
+.visual-screen {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    border: 2px solid #7ca8a0;
+    background-color: #050c0b;
+    overflow: hidden;
+}
+
+.visual-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to bottom, rgba(124, 168, 160, 0.35) 1px, transparent 1px),
+        linear-gradient(to right, rgba(124, 168, 160, 0.35) 1px, transparent 1px);
+    /* Cuadrícula más densa y fiel a la serie */
+    background-size: 16px 16px;
+}
+
+.visual-screen::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: rgba(124, 168, 160, 0.15);
+    /* Si no hay variable definida, usa 4s por defecto */
+    animation: visual-scan var(--scan-speed, 4s) linear infinite;
+}
+
+/* Estado pausado cuando Acquisition = off */
+.system-paused .visual-screen::after,
+.system-paused .target {
+    animation-play-state: paused;
+    opacity: 0.2;
+}
+
+/* Mira vectorial (círculo + cruz graduada + diagonales) */
 .radar-vector-grid {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    color: #7ca8a0; 
-    opacity: 0.65; 
-    pointer-events: none; 
+    color: #8cb8b0;
+    pointer-events: none;
 }
 
 .radar-vector-grid circle {
     filter: drop-shadow(0 0 2px rgba(124, 168, 160, 0.4));
 }
 
+.target {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    border: 1px solid #7ca8a0;
+    border-radius: 50%;
+    animation: target-blink 1.5s infinite;
+}
 
+.x-axis {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #7ca8a0;
+    background-color: rgba(5, 12, 11, 0.85);
+    color: #a3c9c0;
+    font-size: 13px;
+    z-index: 2;
+    /* Suaviza cada paso al apretar las flechas */
+    transition: top 0.08s linear, left 0.08s linear;
+}
+
+/* Cajas inferiores Y y Z */
+.axis-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.axis-control {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 115px;
+    border: 2px solid #7ca8a0;
+    background-color: #050c0b;
+}
+
+/* Etiquetas Y y Z dentro de su propio cuadrito */
+.axis-name {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #7ca8a0;
+    font-size: 14px;
+    color: #a3c9c0;
+}
+
+/* Flechas gruesas SVG */
+.axis-arrow {
+    margin-top: 12px;
+    color: #8cb8b0;
+}
+
+.axis-arrow svg {
+    width: 48px;
+    height: 36px;
+    fill: currentColor;
+}
+
+.axis-value {
+    margin-top: 6px;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #a3c9c0;
+    text-shadow: 0 0 6px rgba(124, 168, 160, 0.35);
+}
+
+/* ==========================================================================
+   7. SENSOR ARRAY STATUS (INFERIOR)
+   ========================================================================== */
+.sensor-status {
+    margin-top: 25px;
+padding: 15px;
+border: 1px solid #365c55;
+color: #7ca8a0;
+box-shadow: inset 0 0 12px rgba(80, 150, 135, 0.035);
+}
+.sensor-grid {
+display: grid;
+grid-template-columns: 180px 1fr;
+gap: 25px 30px;
+}
+.sensor-main {
+display: flex;
+flex-direction: column;
+min-height: 102px;
+padding: 10px;
+background-color: rgba(5, 15, 13, 0.5);
+}
+.sensor-name {
+display: block;
+padding-bottom: 8px;
+font-size: 12px;
+color: #52756e;
+}
+.sensor-value {
+font-size: 24px;
+color: black;
+text-shadow: 0 0 8px rgba(124, 168, 160, 0.3);
+text-align: right;
+}
+.sensor-main .sensor-value {
+width: 90px;
+text-align: center;
+}
+.sensor-group {
+position: relative;
+padding: 10px;
+}
+.sensor-unit {
+position: absolute;
+top: 10px;
+right: 10px;
+font-size: 11px;
+color: #52756e;
+}
+.sensor-values {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 15px;
+margin-top: 15px;
+}
+.sensor {
+display: flex;
+flex-direction: column;
+gap: 5px;
+min-height: 65px;
+padding: 8px;
+border: 1px solid #365c55;
+background-color: #365c55;
+}
+.sensor-label {
+font-size: 30px;
+color: black;
+}
+.sensor-values .sensor-value {
+font-size: 40px;
+}
+/* ==========================================================================
+8. ANIMACIONES
+========================================================================== */
+@keyframes scanlines {
+from {
+background-position: 0 0;
+}
+to {
+background-position: 0 40px;
+}
+}
+@keyframes visual-scan {
+from {
+top: 0;
+}
+to {
+top: 100%;
+}
+}
+@keyframes target-blink {
+0%, 100% {
+opacity: 1;
+}
+50% {
+opacity: 0.3;
+}
+}

@@ -29,7 +29,6 @@
 
         <section class="main-content">
             <nav class="menu">
-
                 <div class="menu-section" >
                     <span onmouseover="iluminar(this);" onmouseout="apagar(this);">POWER</span>
                     <span onmouseover="iluminar(this);" onmouseout="apagar(this);">SYSTEM</span>
@@ -77,37 +76,45 @@
                             <!-- ACQUISITION -->
                             <div class="acquisition-control">
                                 <h3>Acquisition</h3>
-                                <label class="custom-radio">
-                                    <input type="radio" name="acq" checked>
-                                    <span class="radio-box"></span> on
-                                </label>
-                                <label class="custom-radio">
-                                    <input type="radio" name="acq">
-                                    <span class="radio-box"></span> off
-                                </label>
+                                <div class="radio-group"> <!--nueva incorporacion-->
+                                    <label class="custom-radio">
+                                        <input type="radio" name="acquisition" value="on" checked>
+                                        <span class="radio-box"></span> on
+                                    </label>
+                                    <label class="custom-radio">
+                                        <input type="radio" name="acquisition" value="off">
+                                        <span class="radio-box"></span> off
+                                    </label>
+                                </div>
                             </div>
 
                             <!-- UPDATE PERIOD -->
                             <div class="update-control">
                                 <h3>Update Period</h3>
-                                <div class="update-value">
-                                    <input type="number" value="1.00" step="0.01" readonly>
-                                    <span>(sec)</span>
+                            <div class="update-value">
+                                <div class="retro-number-input" data-step="0.25" data-min="0" data-max="5">
+                                    <div class="spin-buttons">
+                                        <button type="button" class="btn-up">▲</button>
+                                        <button type="button" class="btn-down">▼</button>
+                                    </div>
+                                    <input type="number" value="1.00" readonly>
                                 </div>
+                                <span>(sec)</span>
+                            </div>
                             
-                                <div class="telemetry-slider-graphic">
-                                    <svg viewBox="0 0 120 25">
-                                    <line x1="10" y1="12" x2="110" y2="12" stroke="currentColor" stroke-width="1"/>
-                                    <line x1="10" y1="8" x2="10" y2="16" stroke="currentColor" stroke-width="1"/>
-                                    <line x1="30" y1="10" x2="30" y2="14" stroke="currentColor" stroke-width="0.8"/>
-                                    <line x1="50" y1="10" x2="50" y2="14" stroke="currentColor" stroke-width="0.8"/>
-                                    <line x1="70" y1="10" x2="70" y2="14" stroke="currentColor" stroke-width="0.8"/>
-                                    <line x1="90" y1="10" x2="90" y2="14" stroke="currentColor" stroke-width="0.8"/>
-                                    <line x1="110" y1="8" x2="110" y2="16" stroke="currentColor" stroke-width="1"/>
-                                    <polygon points="30,8 26,2 34,2" fill="currentColor"/>
-                                    </svg>
+                                <div class="retro-slider-container">
+                                    <div class="retro-slider-wrapper">
+                                        <button type="button" class="slider-arrow" id="slider-prev">&lt;</button>
+                                        <input type="range" class="retro-range" min="0" max="5" step="0.25" value="1">
+                                        <button type="button" class="slider-arrow" id="slider-next">&gt;</button>
+                                    </div>
                                     <div class="range-labels">
-                                        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
                                     </div>
                                 </div>
                             </div>
@@ -115,17 +122,33 @@
                             <!-- ANALYSIS -->
                             <div class="analysis-control">
                                 <h3>Analysis</h3>
-                                <label class="custom-radio">
-                                    <input type="radio" name="analysis">
-                                    <span class="radio-box"></span> on
-                                </label>
-                                <label class="custom-radio">
-                                    <input type="radio" name="analysis" checked>
-                                    <span class="radio-box"></span> off
-                                </label>
-                                <div class="update-value">
-                                    <input type="number" value="0">
-                                    <input type="number" value="83.0078">
+                                <div class="radio-group">
+                                    <label class="custom-radio">
+                                        <input type="radio" name="analysis" value="on" checked>
+                                        <span class="radio-box"></span> on
+                                    </label>
+                                    <label class="custom-radio">
+                                        <input type="radio" name="analysis" value="off">
+                                        <span class="radio-box"></span> off
+                                    </label>
+                                    <div class="analysis-inputs" style="display: flex; gap: 8px; margin-top: 8px;">
+                                        <div class="retro-number-input" data-step="1" data-min="0">
+                                            <div class="spin-buttons">
+                                                <button type="button" class="btn-up">▲</button>
+                                                <button type="button" class="btn-down">▼</button>
+                                            </div>
+                                            <input type="number" value="0" style="width: 45px;" readonly>
+                                        </div>
+
+                                        <div class="retro-number-input" data-step="0.0005" data-min="0">
+                                            <div class="spin-buttons">
+                                                <button type="button" class="btn-up">▲</button>
+                                                <button type="button" class="btn-down">▼</button>
+                                            </div>
+                                            <input type="number" value="83.0078" style="width: 80px;" readonly>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
 
@@ -133,8 +156,15 @@
                             <div class="interval-control">
                                 <h3>Intervals</h3>
                                 <div class="interval-row">
+                                    <div class="retro-number-input" data-step="1" data-min="1">
+                                        <div class="spin-buttons">
+                                            <button type="button" class="btn-up">▲</button>
+                                            <button type="button" class="btn-down">▼</button>
+                                        </div>
+                                        <input type="number" value="20" readonly>
+                                    </div>
+
                                     <div class="interval-tools">
-                                        <input type="number" value="20">
                                         <button class="interval-tool">&#x21BB;</button>
                                         <button class="interval-tool">&#x2192;</button>
                                         <button class="interval-tool">•••</button>
@@ -153,42 +183,53 @@
 
                         <h2>VISUAL</h2>
                         <div class="visual-screen">
-                            
                             <div class="axis-label x-axis">X</div>
-                            <div>
-                                <!-- Aquí estaba el div vacío, puedes dejar el SVG directamente aquí -->
-                                <svg class="radar-vector-grid" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-                                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="0.3" fill="none" stroke-dasharray="1 1" />
-                                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="0.5" fill="none" />
-                                    <circle cx="50" cy="50" r="15" stroke="currentColor" stroke-width="0.3" fill="none" stroke-dasharray="2 1" />
-                                    <line x1="15" y1="15" x2="85" y2="85" stroke="currentColor" stroke-width="0.2" stroke-dasharray="1 2" />
-                                    <line x1="85" y1="15" x2="15" y2="85" stroke="currentColor" stroke-width="0.2" stroke-dasharray="1 2" />
-                                </svg>
-                            </div>
+
+                            <!-- Mira telescópica exacta de la referencia -->
+                            <svg class="radar-vector-grid" viewBox="0 0 260 310" preserveAspectRatio="none">
+                                <!-- Círculo central -->
+                                <circle cx="130" cy="155" r="78" fill="none" stroke="currentColor" stroke-width="1.5" />
+                                <!-- Cruz principal -->
+                                <line x1="25" y1="155" x2="235" y2="155" stroke="currentColor" stroke-width="1.5" />
+                                <line x1="130" y1="45" x2="130" y2="265" stroke="currentColor" stroke-width="1.5" />
+                                <!-- Diagonales en X -->
+                                <line x1="55" y1="75" x2="205" y2="235" stroke="currentColor" stroke-width="1.5" />
+                                <line x1="205" y1="75" x2="55" y2="235" stroke="currentColor" stroke-width="1.5" />
+                                <!-- Pequeñas marcas de regla en los ejes -->
+                                <line x1="126" y1="115" x2="134" y2="115" stroke="currentColor" stroke-width="1.2" />
+                                <line x1="126" y1="195" x2="134" y2="195" stroke="currentColor" stroke-width="1.2" />
+                                <line x1="90" y1="151" x2="90" y2="159" stroke="currentColor" stroke-width="1.2" />
+                                <line x1="170" y1="151" x2="170" y2="159" stroke="currentColor" stroke-width="1.2" />
+                            </svg>
 
                             <div class="target"></div>
-                            
-                            <div></div>
                         </div>
+
 
                         <div class="axis-controls">
-
+                            <!-- CAJA Y -->
                             <div class="axis-control">
-
                                 <span class="axis-name">Y</span>
-                                <span class="axis-arrow">↔</span>
-                                <span class="axis-value">236°</span>
-
+                                <div class="axis-arrow">
+                                    <svg viewBox="0 0 60 30">
+                                        <polygon points="0,15 15,4 15,11 45,11 45,4 60,15 45,26 45,19 15,19 15,26" />
+                                    </svg>
+                                </div>
+                                <span class="axis-value" id="coord-y">180°</span>
                             </div>
 
+                            <!-- CAJA Z -->
                             <div class="axis-control">
                                 <span class="axis-name">Z</span>
-                                <span class="axis-arrow">↕</span>
-                                <span class="axis-value">034°</span>
-
+                                <div class="axis-arrow">
+                                    <svg viewBox="0 0 30 60">
+                                        <polygon points="15,0 26,15 19,15 19,45 26,45 15,60 4,45 11,45 11,15 4,15" />
+                                    </svg>
+                                </div>
+                                <span class="axis-value" id="coord-z">180°</span>
                             </div>
-
                         </div>
+
             </section>
 
         </section>
