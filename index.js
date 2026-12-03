@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================================================
-    // 4. MOVIMIENTO DEL CURSOR "X" CON FLECHAS DEL TECLADO Y COORDENADAS Y / Z
+    // 4. MOVIMIENTO FLUIDO Y DIAGONAL DEL CURSOR "X" (MOTOR TIPO VIDEOJUEGO)
     // =========================================================================
     const visualScreen = document.querySelector(".visual-screen");
     const cursorX = document.querySelector(".x-axis");
@@ -123,53 +123,137 @@ document.addEventListener("DOMContentLoaded", () => {
     const coordZDisplay = document.getElementById("coord-z");
 
     if (visualScreen && cursorX) {
-        // Posición inicial en píxeles (arranca en el centro del radar)
         let posX = (visualScreen.clientWidth - cursorX.offsetWidth) / 2;
         let posY = (visualScreen.clientHeight - cursorX.offsetHeight) / 2;
-        const moveStep = 10; // Píxeles que avanza por cada pulsación
+        const speed = 3; // Píxeles por fotograma (subí o bajá este número para ajustar velocidad)
+        const keysPressed = {};
 
         const updateCursorAndCoords = () => {
-            // Límites máximos para que el cuadrado no se salga del borde
             const maxX = visualScreen.clientWidth - cursorX.offsetWidth;
             const maxY = visualScreen.clientHeight - cursorX.offsetHeight;
 
             posX = Math.max(0, Math.min(maxX, posX));
             posY = Math.max(0, Math.min(maxY, posY));
 
-            // Movemos el cuadrado en pantalla
             cursorX.style.left = `${posX}px`;
             cursorX.style.top = `${posY}px`;
 
-            // Calculamos coordenadas cartesianas centradas (0.00 en el centro del radar)
-            // Eje horizontal (Y) va de -100 a +100
-            const normalizedY = ((posX / maxX) * 200 - 100).toFixed(2);
-            // Eje vertical (Z) va de +100 arriba a -100 abajo
-            const normalizedZ = (100 - (posY / maxY) * 200).toFixed(2);
+            // Grados de 000° a 360°
+            const degY = Math.round((posX / maxX) * 360).toString().padStart(3, "0");
+            const degZ = Math.round(360 - (posY / maxY) * 360).toString().padStart(3, "0");
 
-            if (coordYDisplay) coordYDisplay.textContent = normalizedY;
-            if (coordZDisplay) coordZDisplay.textContent = normalizedZ;
+            if (coordYDisplay) coordYDisplay.textContent = `${degY}°`;
+            if (coordZDisplay) coordZDisplay.textContent = `${degZ}°`;
         };
 
-        // Centramos el cursor y mostramos 0.00 / 0.00 al cargar la página
-        updateCursorAndCoords();
-
-        // Escuchamos las flechas del teclado
+        // Registramos qué teclas están presionadas actualmente
         document.addEventListener("keydown", (e) => {
-            // Si Acquisition está apagado (off), bloqueamos el movimiento
-            if (screenContainer.classList.contains("system-paused")) return;
-
-            // Solo actuamos si se presionó una flecha
             if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
-                // Evita que la página haga scroll arriba/abajo al usar las flechas
                 e.preventDefault();
-
-                if (e.key === "ArrowLeft") posX -= moveStep;
-                if (e.key === "ArrowRight") posX += moveStep;
-                if (e.key === "ArrowUp") posY -= moveStep;
-                if (e.key === "ArrowDown") posY += moveStep;
-
-                updateCursorAndCoords();
+                keysPressed[e.key] = true;
             }
         });
-	}
+
+        // Liberamos la tecla cuando se suelta
+        document.addEventListener("keyup", (e) => {
+            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+                keysPressed[e.key] = false;
+            }
+        });
+
+        // Bucle continuo (60 FPS) para permitir movimiento diagonal simultáneo
+        const gameLoop = () => {
+            if (!screenContainer.classList.contains("system-paused")) {
+                let dx = 0;
+                let dy = 0;
+
+                if (keysPressed["ArrowLeft"]) dx -= 1;
+                if (keysPressed["ArrowRight"]) dx += 1;
+                if (keysPressed["ArrowUp"]) dy -= 1;
+                if (keysPressed["ArrowDown"]) dy += 1;
+
+                if (dx !== 0 || dy !== 0) {
+                    // Normalizamos la diagonal para que no vaya más rápido en diagonal que en línea recta
+                    const length = Math.hypot(dx, dy);
+                    posX += (dx / length) * speed;
+                    posY += (dy / length) * speed;
+                    updateCursorAndCoords();
+                }
+            }
+            requestAnimationFrame(gameLoop);
+        };
+
+        updateCursorAndCoords();
+        requestAnimationFrame(gameLoop);
+    }
+
+    // =========================================================================
+    // 5. PANTALLA DE CARGA (BOOT SEQUENCE) + BOTÓN POWER DE REINICIO
+    // =========================================================================
+    const bootScreen = document.getElementById("boot-screen");
+    const bootBar = document.getElementById("boot-bar");
+    const bootPercent = document.getElementById("boot-percent");
+    const bootLog = document.getElementById("boot-log");
+    const bootStatus = document.getElementById("boot-status");
+    let bootInterval = null;
+
+    const startBootSequence = () => {
+        if (!bootScreen || !bootBar || !bootPercent) return;
+
+        // Limpiamos cualquier intervalo previo por si se aprieta POWER varias veces
+        clearInterval(bootInterval);
+
+        // Reseteamos valores iniciales
+        let progress = 0;
+        bootBar.style.width = "0%";
+        bootPercent.textContent = "0%";
+        if (bootStatus) bootStatus.textContent = "CHECKING";
+        if (bootLog) bootLog.textContent = "INITIALIZING SYSTEM...";
+        bootScreen.classList.remove("hidden");
+
+        const bootMessages = [
+            { limit: 25, text: "LOADING KERNEL & TELEMETRY MODULES..." },
+            { limit: 55, text: "CALIBRATING X/Y/Z RADAR SENSORS..." },
+            { limit: 85, text: "ESTABLISHING UPLINK WITH MOUNT AVALON..." },
+            { limit: 100, text: "ALL SYSTEMS NOMINAL. ACCESS GRANTED." }
+        ];
+
+        bootInterval = setInterval(() => {
+            progress += Math.floor(Math.random() * 8) + 3;
+
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(bootInterval);
+                if (bootStatus) bootStatus.textContent = "ONLINE";
+
+                setTimeout(() => {
+                    bootScreen.classList.add("hidden");
+                }, 500);
+            }
+
+            bootBar.style.width = `${progress}%`;
+            bootPercent.textContent = `${progress}%`;
+
+            const currentMsg = bootMessages.find((m) => progress <= m.limit);
+            if (currentMsg && bootLog) {
+                bootLog.textContent = currentMsg.text;
+            }
+        }, 120);
+    };
+
+    // Ejecutamos el arranque al abrir la página
+    startBootSequence();
+
+    // Conectamos el botón POWER del menú lateral para reiniciar
+    const menuItems = document.querySelectorAll(".menu-section span");
+    menuItems.forEach((item) => {
+        if (item.textContent.trim().toUpperCase() === "POWER") {
+            item.addEventListener("click", () => {
+                startBootSequence();
+            });
+        }
+    });
+
+
+
 });

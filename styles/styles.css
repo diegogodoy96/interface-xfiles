@@ -570,17 +570,30 @@ input[type="range"].retro-range::-webkit-slider-thumb:active {
     position: absolute;
     left: 0;
     right: 0;
-    height: 2px;
-    background-color: rgba(124, 168, 160, 0.15);
-    /* Si no hay variable definida, usa 4s por defecto */
+    /* Altura de la estela fosforescente */
+    height: 85px;
+    /* Curva exponencial: elimina las "bandas de Mach" para que no se note dónde empieza */    background: linear-gradient(
+        to bottom,
+        rgba(163, 201, 192, 0) 0%,
+        rgba(163, 201, 192, 0.01) 35%,
+        rgba(163, 201, 192, 0.04) 60%,
+        rgba(163, 201, 192, 0.14) 85%,
+        rgba(163, 201, 192, 0.42) 100%
+    );
+    /* Línea principal bien nítida y brillante en el frente del barrido */
+    border-bottom: 2px solid #a3c9c0;
+    box-shadow: 0 2px 10px rgba(163, 201, 192, 0.5);
+    pointer-events: none;
     animation: visual-scan var(--scan-speed, 4s) linear infinite;
 }
 
-/* Estado pausado cuando Acquisition = off */
+
+
+/* Estado pausado cuando Acquisition = off (queda congelada y visible) */
 .system-paused .visual-screen::after,
 .system-paused .target {
     animation-play-state: paused;
-    opacity: 0.2;
+    opacity: 0.5;
 }
 
 /* Mira vectorial (círculo + cruz graduada + diagonales) */
@@ -623,8 +636,8 @@ input[type="range"].retro-range::-webkit-slider-thumb:active {
     color: #a3c9c0;
     font-size: 13px;
     z-index: 2;
-    /* Suaviza cada paso al apretar las flechas */
-    transition: top 0.08s linear, left 0.08s linear;
+    /* Sin transition para que el bucle de animación sea instantáneo */
+
 }
 
 /* Cajas inferiores Y y Z */
@@ -778,4 +791,89 @@ opacity: 1;
 50% {
 opacity: 0.3;
 }
+}
+
+@keyframes visual-scan {
+    from {
+        top: -85px;
+    }
+    to {
+        top: 100%;
+    }
+}
+
+/* ==========================================================================
+   9. PANTALLA DE CARGA INICIAL (BOOT SCREEN)
+   ========================================================================== */
+.boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #020504;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7ca8a0;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Clase que JavaScript agregará al llegar al 100% */
+.boot-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.boot-box {
+    width: 460px;
+    max-width: 90%;
+    padding: 25px;
+    border: 1px solid #365c55;
+    background-color: #07110f;
+    box-shadow: 0 0 25px rgba(55, 120, 105, 0.15);
+}
+
+.boot-header {
+    font-size: 14px;
+    color: #a3c9c0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #365c55;
+    letter-spacing: 1px;
+}
+
+.boot-log {
+    font-size: 13px;
+    margin-bottom: 12px;
+    min-height: 18px;
+}
+
+.boot-progress-wrapper {
+    width: 100%;
+    height: 18px;
+    padding: 2px;
+    border: 1px solid #7ca8a0;
+    background-color: #050c0b;
+    margin-bottom: 10px;
+}
+
+.boot-progress-bar {
+    width: 0%;
+    height: 100%;
+    /* Efecto de bloques segmentados tipo barra retro */
+    background: repeating-linear-gradient(
+        to right,
+        #7ca8a0 0px,
+        #7ca8a0 10px,
+        #050c0b 10px,
+        #050c0b 13px
+    );
+    transition: width 0.12s linear;
+}
+
+.boot-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #a3c9c0;
 }
