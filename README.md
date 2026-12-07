@@ -3,7 +3,7 @@
 INTERFAZ X-FILES: FIREWALKER (EN PROCESO)
 ========================================================================
 ```
-<img src="referencia/refe-xfiles-b.png" alt="Referencia X-Files Firewalker" width="500">
+<img src="referencia/interf-xfiles-gif.gif" alt="Referencia X-Files Firewalker" width="500">
 
 ```text
 El proyecto se basa en recrear una interfaz web estática inspirada en el universo de The X-Files, 
